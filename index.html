@@ -67,7 +67,7 @@ background:var(--accent);color:var(--accentInk);font-weight:500;margin-bottom:10
     <div>
       <h1>تلاوة ورش</h1>
       <p class="lead">سمّع حفظك برواية ورش عن نافع. أخفِ الصفحة، واتلُ، فتظهر كل كلمة تقرؤها صحيحة، وتُعلَّم الكلمة الخاطئة أو المتروكة. مجاني، ويعمل دون إنترنت.</p>
-      <a class="btn" id="dl" href="https://expo.dev/artifacts/eas/TVpULEjQulYbBkevLGPp2yaVV7k0h3_367edo-vNOsM.apk">
+      <a class="btn" id="dl" href="https://github.com/aymenm9/Tilawa-warsh-app/releases/download/v1.0.1/tilawa-warsh-1.0.1-arm64.apk">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
         <span id="dl-t">تحميل التطبيق لأندرويد</span>
       </a>
@@ -141,8 +141,8 @@ background:var(--accent);color:var(--accentInk);font-weight:500;margin-bottom:10
 {
   // Two APKs: 64-bit (most phones) and 32-bit (budget phones with a 32-bit system).
   const APK = {
-    '64': { url: 'https://expo.dev/artifacts/eas/TVpULEjQulYbBkevLGPp2yaVV7k0h3_367edo-vNOsM.apk', size: '٩٠', name: '٦٤‑بت' },
-    '32': { url: 'https://expo.dev/artifacts/eas/HjGT_cv4d5cAR8lsjkr3t3psaIylobsfAVCJSfMSyuQ.apk', size: '٧٤', name: '٣٢‑بت' },
+    '64': { url: 'https://github.com/aymenm9/Tilawa-warsh-app/releases/download/v1.0.1/tilawa-warsh-1.0.1-arm64.apk', size: '٩٠', name: '٦٤‑بت' },
+    '32': { url: 'https://github.com/aymenm9/Tilawa-warsh-app/releases/download/v1.0.1/tilawa-warsh-1.0.1-arm32.apk', size: '٧٤', name: '٣٢‑بت' },
   };
   const dl = document.getElementById('dl'), t = document.getElementById('dl-t'), meta = document.getElementById('dl-meta'), altA = document.getElementById('alt-a'), alt = document.getElementById('alt');
   const pick = (b) => {
