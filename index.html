@@ -54,6 +54,8 @@ background:var(--accent);color:var(--accentInk);font-weight:500;margin-bottom:10
 .feats li{padding:12px 0;border-bottom:1px solid var(--line)}
 .feats b{font-weight:500}
 .feats span{display:block;color:var(--muted);font-size:15px}
+.alt{font-size:14px;color:var(--muted);margin:6px 0 0}.alt a{color:var(--accent);font-weight:500}
+:root[data-theme=dark] .alt a{color:var(--gold)}
 .credits{font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
 .credits p{margin:4px 0}
 @media(max-width:760px){.hero,.steps,.feats{grid-template-columns:minmax(0,1fr)}}
@@ -65,11 +67,12 @@ background:var(--accent);color:var(--accentInk);font-weight:500;margin-bottom:10
     <div>
       <h1>تلاوة ورش</h1>
       <p class="lead">سمّع حفظك برواية ورش عن نافع. أخفِ الصفحة، واتلُ، فتظهر كل كلمة تقرؤها صحيحة، وتُعلَّم الكلمة الخاطئة أو المتروكة. مجاني، ويعمل دون إنترنت.</p>
-      <a class="btn" href="https://expo.dev/artifacts/eas/LaQFpuL2yGUKc44ByKn-NEfDrJ7Lptnx67VOzguq8cY.apk">
+      <a class="btn" id="dl" href="https://expo.dev/artifacts/eas/LaQFpuL2yGUKc44ByKn-NEfDrJ7Lptnx67VOzguq8cY.apk">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
-        تحميل التطبيق لأندرويد
+        <span id="dl-t">تحميل التطبيق لأندرويد</span>
       </a>
-      <p class="meta">ملف APK · نحو ٩٠ ميغابايت · نسخة تجريبية</p>
+      <p class="meta" id="dl-meta">ملف APK · نحو ٩٠ ميغابايت · نسخة تجريبية</p>
+      <p class="alt" id="alt">رفض هاتفك التثبيت («الحزمة غير صالحة»)؟ <a id="alt-a" href="#">حمّل نسخة الهواتف ٣٢‑بت</a></p>
     </div>
     <div class="page" aria-label="صفحة من المصحف أثناء التسميع">
       <div class="page-in" id="pg">
@@ -132,6 +135,30 @@ background:var(--accent);color:var(--accentInk);font-weight:500;margin-bottom:10
     setTimeout(step, 520);
   };
   if (still) words.slice(0, 9).forEach((w) => w.className = 'w'); else setTimeout(step, 700);
+}
+</script>
+<script>
+{
+  // Two APKs: 64-bit (most phones) and 32-bit (budget phones with a 32-bit system).
+  const APK = {
+    '64': { url: 'https://expo.dev/artifacts/eas/LaQFpuL2yGUKc44ByKn-NEfDrJ7Lptnx67VOzguq8cY.apk', size: '٩٠', name: '٦٤‑بت' },
+    '32': { url: 'https://expo.dev/artifacts/eas/fD3R5lD2nbgfjUxwJwGv_CVcwntGWAq34o-VjesuQCc.apk', size: '٧٤', name: '٣٢‑بت' },
+  };
+  const dl = document.getElementById('dl'), t = document.getElementById('dl-t'), meta = document.getElementById('dl-meta'), altA = document.getElementById('alt-a'), alt = document.getElementById('alt');
+  const pick = (b) => {
+    const main = APK[b], other = APK[b === '64' ? '32' : '64'];
+    dl.href = main.url;
+    t.textContent = 'تحميل التطبيق لأندرويد';
+    meta.textContent = 'ملف APK · نسخة ' + main.name + ' · نحو ' + main.size + ' ميغابايت · نسخة تجريبية';
+    altA.href = other.url;
+    altA.textContent = 'حمّل نسخة ' + other.name;
+    alt.firstChild.textContent = b === '64' ? 'رفض هاتفك التثبيت («الحزمة غير صالحة»)؟ ' : 'هاتفك حديث (٦٤‑بت)؟ ';
+  };
+  pick('64');
+  // Chrome on Android reports the system's bitness; other browsers keep the 64-bit default and the link below.
+  const ua = navigator.userAgentData;
+  if (ua && ua.getHighEntropyValues) ua.getHighEntropyValues(['bitness']).then((v) => { if (v.bitness === '32') pick('32'); }).catch(() => {});
+  else if (/armv7|armv8l/i.test(navigator.userAgent)) pick('32');
 }
 </script>
 </body>
