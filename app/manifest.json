@@ -1,0 +1,12 @@
+{
+  "name": "تلاوة ورش",
+  "short_name": "تلاوة ورش",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3EEE1",
+  "theme_color": "#1C4A39",
+  "icons": [{ "src": "icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }]
+}
