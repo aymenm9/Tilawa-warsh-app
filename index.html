@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تلاوة ورش · تحميل</title>
+<link rel="icon" href="app/favicon.ico">
+<link rel="apple-touch-icon" href="app/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -25,6 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans
 .wrap{max-width:1040px;margin:0 auto}
 h1,h2{font-family:"Noto Naskh Arabic",serif;font-weight:700;line-height:1.2;text-wrap:balance;margin:0}
 h1{font-size:clamp(38px,6vw,52px)}
+.brand{display:flex;align-items:center;gap:16px}.brand img{width:clamp(52px,7vw,68px);height:auto;border-radius:22%;box-shadow:0 6px 18px rgba(30,20,10,.18)}.brand h1{margin:0}
 h2{font-size:28px;margin-bottom:18px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .lead{font-size:18px;color:var(--muted);margin:14px 0 26px;max-width:32em}
@@ -65,7 +68,7 @@ background:var(--accent);color:var(--accentInk);font-weight:500;margin-bottom:10
 <section class="band">
   <div class="wrap hero">
     <div>
-      <h1>تلاوة ورش</h1>
+      <div class="brand"><img src="app/icon.png" alt="" width="64" height="64"><h1>تلاوة ورش</h1></div>
       <p class="lead">سمّع حفظك برواية ورش عن نافع. أخفِ الصفحة، واتلُ، فتظهر كل كلمة تقرؤها صحيحة، وتُعلَّم الكلمة الخاطئة أو المتروكة. مجاني، ويعمل دون إنترنت.</p>
       <a class="btn" id="dl" href="https://github.com/aymenm9/Tilawa-warsh-app/releases/download/v1.0.2/tilawa-warsh-1.0.2-arm64.apk">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
