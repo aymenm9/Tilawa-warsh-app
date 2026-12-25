@@ -1,0 +1,1 @@
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return c}});var t=r(d[0]),u=r(d[1]),n=r(d[2]);function c(){const c=(0,t.c)(2),f=(0,u.useMushafReader)();let s;return c[0]!==f?(s=(0,n.jsx)(u.MushafReaderView,{reader:f}),c[0]=f,c[1]=s):s=c[1],s}},765,[771,789,6]);

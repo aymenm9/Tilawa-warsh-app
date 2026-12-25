@@ -70,12 +70,13 @@ background:var(--accent);color:var(--accentInk);font-weight:500;margin-bottom:10
     <div>
       <div class="brand"><img src="app/icon.png" alt="" width="64" height="64"><h1>تلاوة ورش</h1></div>
       <p class="lead">سمّع حفظك برواية ورش عن نافع. أخفِ الصفحة، واتلُ، فتظهر كل كلمة تقرؤها صحيحة، وتُعلَّم الكلمة الخاطئة أو المتروكة. مجاني، ويعمل دون إنترنت.</p>
-      <a class="btn" id="dl" href="https://github.com/aymenm9/Tilawa-warsh-app/releases/download/v1.0.3/tilawa-warsh-1.0.3-arm64.apk">
+      <a class="btn" id="dl" href="https://github.com/aymenm9/Tilawa-warsh-app/releases/download/v1.0.4/tilawa-warsh-1.0.4-arm64.apk">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
         <span id="dl-t">تحميل التطبيق لأندرويد</span>
       </a>
-      <p class="meta" id="dl-meta">ملف APK · نحو ٩٠ ميغابايت · نسخة تجريبية</p>
-      <p class="alt" id="alt">رفض هاتفك التثبيت («الحزمة غير صالحة»)؟ <a id="alt-a" href="#">حمّل نسخة الهواتف ٣٢‑بت</a></p>
+      <p class="meta" id="dl-meta">ملف APK · نحو ٨٦ ميغابايت · نسخة تجريبية</p>
+      <p class="alt" id="alt">رفض هاتفك التثبيت («الحزمة غير صالحة»)؟ <a id="alt-a" href="https://github.com/aymenm9/Tilawa-warsh-app/releases/download/v1.0.4/tilawa-warsh-1.0.4-arm32.apk">حمّل نسخة الهواتف ٣٢‑بت</a></p>
+      <p class="alt">بعد تثبيت الإصدار ١٫٠٫٤، تُطبَّق الإصلاحات الصغيرة تلقائيًا عند فتح التطبيق بعد تنزيلها.</p>
       <p class="alt" id="web">آيفون أو حاسوب؟ <a href="app/">افتح نسخة المتصفح</a> · في آيفون: زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</p>
     </div>
     <div class="page" aria-label="صفحة من المصحف أثناء التسميع">
@@ -145,8 +146,8 @@ background:var(--accent);color:var(--accentInk);font-weight:500;margin-bottom:10
 {
   // Two APKs: 64-bit (most phones) and 32-bit (budget phones with a 32-bit system).
   const APK = {
-    '64': { url: 'https://github.com/aymenm9/Tilawa-warsh-app/releases/download/v1.0.3/tilawa-warsh-1.0.3-arm64.apk', size: '٨٦', name: '٦٤‑بت' },
-    '32': { url: 'https://github.com/aymenm9/Tilawa-warsh-app/releases/download/v1.0.3/tilawa-warsh-1.0.3-arm32.apk', size: '٧١', name: '٣٢‑بت' },
+    '64': { url: 'https://github.com/aymenm9/Tilawa-warsh-app/releases/download/v1.0.4/tilawa-warsh-1.0.4-arm64.apk', size: '٨٦', name: '٦٤‑بت' },
+    '32': { url: 'https://github.com/aymenm9/Tilawa-warsh-app/releases/download/v1.0.4/tilawa-warsh-1.0.4-arm32.apk', size: '٧١', name: '٣٢‑بت' },
   };
   const dl = document.getElementById('dl'), t = document.getElementById('dl-t'), meta = document.getElementById('dl-meta'), altA = document.getElementById('alt-a'), alt = document.getElementById('alt');
   const pick = (b) => {
